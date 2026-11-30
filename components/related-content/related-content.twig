@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Related content: up to three Canvas pages shown as teaser cards.
+ *
+ * Each page renders with canvas-page--teaser.html.twig. entity_render() comes
+ * from the canvas_entity_reference module and returns nothing for pages that
+ * are missing or that the viewer can't access, so empty slots are skipped.
+ */
+#}
+{% set page_ids = [page_1, page_2, page_3]|filter(id => id > 0) %}
+
+{% if page_ids is not empty %}
+  <div class="related-content grid grid-cols-1 gap-6 md:grid-cols-3">
+    {% for page_id in page_ids %}
+      {{ entity_render('canvas_page', page_id, 'teaser') }}
+    {% endfor %}
+  </div>
+{% endif %}

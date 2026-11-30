@@ -1,0 +1,24 @@
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Related content
+description: Shows up to three Canvas pages as teaser cards. Pick each page by typing part of its title.
+group: Card
+status: stable
+props:
+  type: object
+  properties:
+    page_1:
+      type: ['integer', 'null']
+      title: Page 1
+      description: Start typing a page title.
+      x-entity-type: canvas_page
+      x-entity-field: id
+    page_2:
+      type: ['integer', 'null']
+      title: Page 2
+      x-entity-type: canvas_page
+      x-entity-field: id
+    page_3:
+      type: ['integer', 'null']
+      title: Page 3
+      x-entity-type: canvas_page
+      x-entity-field: id
