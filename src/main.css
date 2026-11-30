@@ -464,13 +464,12 @@
 .layout-container {
   position: relative;
   z-index: 1;
-  width: 100vw;
+  overflow-x: clip;
 }
 
 /*
  * Defined as a Tailwind utility (not in the utilities layer) so it can be applied
- * elsewhere. Avoid writing at-rule names in comments here: the Tailwind VS Code
- * extension's validator matches them inside comments and reports a false error.
+ * elsewhere.
  */
 @utility bg-gradient-light {
   background-image: var(--gradient-light-transparent-mobile);
@@ -484,7 +483,8 @@
   /* For custom utility classes with highest precedence. */
 
   /* Set the container query context for full-width elements. */
-  .layout-content {
+  .layout-content,
+  .layout-canvas {
     container-type: inline-size;
   }
 
