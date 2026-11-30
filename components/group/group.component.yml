@@ -112,11 +112,13 @@ props:
       type: string
       title: Background color
       enum:
+        - white
         - primary
         - secondary
         - accent
         - muted
       meta:enum:
+        white: White
         primary: Primary
         secondary: Secondary
         accent: Accent
