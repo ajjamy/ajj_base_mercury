@@ -15,6 +15,7 @@ props:
         - primary
         - primary-inverted
         - primary-underline
+        - underline-inverted
         - secondary
         - secondary-inverted
         - accent
@@ -25,6 +26,7 @@ props:
         primary: Primary (Dark Blue)
         primary-inverted: Primary inverted
         primary-underline: Primary Underline
+        underline-inverted: Underline Inverted
         secondary: Secondary (Tan)
         secondary-inverted: Secondary inverted
         accent: Accent (Light Blue)

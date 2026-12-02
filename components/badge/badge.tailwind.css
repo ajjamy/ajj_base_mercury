@@ -19,9 +19,9 @@
     }
 
     &.badge--primary {
-      @apply border-transparent
-        bg-primary
+      @apply bg-primary
         text-primary-foreground;
+        border-color: var(--color-white);
     }
 
     &.badge--outline {

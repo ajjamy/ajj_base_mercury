@@ -62,18 +62,18 @@ props:
         inverted: Inverted text
         primary: Primary
         muted: Muted
-        accent: Accent
+        accent: Accent 
       examples:
         - default
     background_color:
       type: string
-      title: Background color
+      title: Add Accent Bar
       enum:
         - default
         - accentWarm
       meta:enum:
-        default: Default
-        accentWarm: Accent Orange
+        default: None
+        accentWarm: Orange Bar
       default: default
       examples:
         - default

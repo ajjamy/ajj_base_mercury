@@ -133,6 +133,7 @@
       ps-5;
   }
 
+  /* h1, h2, h3, h4, h5, h6 { text-box: trim-both cap alphabetic; } */
   /* Set base heading styles since Tailwind sets them to inherit */
   h1 {
     @apply font-sans

@@ -26,3 +26,7 @@
   border-color: var(--color-muted);
   box-shadow: var(--shadow-xl);
 }
+
+.view-clients .card-logo:hover {
+    background-color: var(--color-white);
+}

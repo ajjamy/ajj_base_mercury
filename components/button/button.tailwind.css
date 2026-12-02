@@ -83,6 +83,19 @@
     }
   }
 
+  .btn--underline-inverted {
+    padding-left: 0;
+    padding-right: 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid transparent;
+    color: var(--color-white);
+
+    &:hover {
+      border-bottom-color: var(--color-white);
+    }
+  }
+
   .btn--secondary {
     @apply bg-secondary
       text-secondary-foreground;
