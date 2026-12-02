@@ -22,13 +22,13 @@ props:
         - 2
     heading_color:
       type: string
-      title: Heading background color
+      title: Add Accent Bar
       enum:
         - default
         - accentWarm
       meta:enum:
-        default: Default
-        accentWarm: Accent Orange
+        default: None
+        accentWarm: Orange Bar
       default: default
       examples:
         - default
