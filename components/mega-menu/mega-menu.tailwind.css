@@ -414,7 +414,7 @@
       font-size: var(--text-sm);
 
       &:hover {
-        background-color: var(--secondary);
+        /* background-color: var(--color-muted); */
         text-decoration: underline;
       }
     }

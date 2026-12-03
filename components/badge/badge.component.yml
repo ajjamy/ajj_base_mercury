@@ -29,12 +29,14 @@ props:
         - primary
         - primary-outline
         - secondary
+        - muted
         - accent
         - accent-warm
       meta:enum:
         primary: Primary
         primary-outline: Outline
         secondary: Secondary
+        muted: Muted
         accent: Accent
         accent-warm: Accent Warm
       examples:

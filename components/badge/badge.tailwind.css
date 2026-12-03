@@ -42,6 +42,13 @@
         bg-secondary
         text-secondary-foreground;
     }
+
+    &.badge--muted {
+      @apply border-secondary
+        bg-muted
+        text-muted-foreground;
+    }
+
     &.badge--accent {
       @apply border-transparent
         bg-accent

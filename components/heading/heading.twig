@@ -14,12 +14,15 @@
   large: 48,
   'extra-large': 64
 } %}
+{% set heading_lines = heading_text|replace({'<br/>': '<br>', '<br />': '<br>'})|split('<br>') %}
+{% set heading_text_rendered %}
+  {%- for line in heading_lines -%}
+    {{ line }}{% if not loop.last %}<br>{% endif %}
+  {%- endfor -%}
+{% endset %}
 
 {#
-  addAccentBar: the box wraps the text, and em padding scales with the text
-  size at every breakpoint. The important modifier keeps the text readable over
-  the background, whatever the text color. A w-fit box ignores text-align, so
-  the compound variants position it with auto margins instead.
+  addAccentBar: adds a thick underline bar 
 #}
 {% set heading_variants =
   html_cva(
@@ -147,10 +150,10 @@
           )
         }}
       </span>
-      <span>{{ heading_text }}</span>
+      <span>{{ heading_text_rendered }}</span>
     </span>
   {% else %}
-    {{ heading_text }}
+    {{ heading_text_rendered }}
   {% endif %}
 {% endset %}
 
