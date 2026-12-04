@@ -1,3 +1,7 @@
+{# When bleeding, the image extends past the hero on the image_position side. #}
+{% set image_bleed_side = image_bleed ? image_position|default('left') : 'no' %}
+
+{# imageBleed makes the hero a container so the image can measure it in cqw. #}
 {% set hero =
   html_cva(
     base: ['relative', 'h-full', 'flex'],
@@ -7,6 +11,7 @@
         right: 'md:flex-row-reverse'
       },
       heroFlexGap: {
+        'none': 'gap-0',
         large: 'gap-6 xl:gap-8',
         'extra-large': 'gap-16 md:gap-24 xl:gap-32'
       },
@@ -25,14 +30,20 @@
         '16': 'pb-4',
         '32': 'pb-6 md:pb-7 xl:pb-8',
         '64': 'pb-10 md:pb-13 xl:pb-16'
+      },
+      imageBleed: {
+        no: '',
+        left: '@container',
+        right: '@container'
       }
     }
   )
 %}
 
+{# The image column only sets size; it keeps its place in the layout. #}
 {% set image =
   html_cva(
-    base: ['flex-1', 'overflow-hidden', 'rounded-none'],
+    base: ['relative', 'flex-1'],
     variants: {
       imageSize: {
         '2:1': 'aspect-2/1',
@@ -40,11 +51,30 @@
         '3:2': 'aspect-3/2',
         '4:3': 'aspect-4/3',
         '1:1': 'aspect-1/1'
-      },
+      }
+    }
+  )
+%}
+
+{#
+  The inner wrapper clips and rounds the image. To bleed, it is stretched from
+  the column's inner edge out to the viewport edge: 50vw - 50cqw is the
+  distance between the hero's edge and the viewport's edge. The bleed side
+  loses its rounded corners. .layout-container clips the horizontal overflow.
+#}
+{% set image_inner =
+  html_cva(
+    base: ['h-full', 'w-full', 'overflow-hidden'],
+    variants: {
       imageRadius: {
         small: 'rounded-sm',
         large: 'rounded-xl md:rounded-2xl',
         'extra-large': 'rounded-[24px] md:rounded-[32px]'
+      },
+      bleed: {
+        no: '',
+        left: 'md:absolute md:inset-y-0 md:right-0 md:left-[calc(50cqw-50vw)] md:w-auto md:rounded-l-none',
+        right: 'md:absolute md:inset-y-0 md:left-0 md:right-[calc(50cqw-50vw)] md:w-auto md:rounded-r-none'
       }
     }
   )
@@ -69,14 +99,20 @@
     heroFlexGap: hero_flex_gap|default('large'),
     heroFlexDirectionMobile: hero_flex_direction_mobile,
     paddingBlockStart: padding_block_start,
-    paddingBlockEnd: padding_block_end
+    paddingBlockEnd: padding_block_end,
+    imageBleed: image_bleed_side
   })
 %}
 
 {% set image_classes =
   image.apply({
-    imageSize: image_size,
-    imageRadius: image_radius
+    imageSize: image_size
+  })
+%}
+{% set image_inner_classes =
+  image_inner.apply({
+    imageRadius: image_radius,
+    bleed: image_bleed_side
   })
 %}
 {% set content_classes =
@@ -87,17 +123,19 @@
 
 <section class="{{ hero_classes }}">
   <div class="{{ image_classes }}">
-    {% block hero_media %}
-      {% include 'canvas:image' ignore missing with {
-        src: media.src,
-        alt: media.alt,
-        class: 'object-cover w-full h-full',
-        width: media.width,
-        height: media.height,
-        loading: 'eager',
-        sizes: '50vw'
-      } only %}
-    {% endblock %}
+    <div class="{{ image_inner_classes }}">
+      {% block hero_media %}
+        {% include 'canvas:image' ignore missing with {
+          src: media.src,
+          alt: media.alt,
+          class: 'object-cover w-full h-full',
+          width: media.width,
+          height: media.height,
+          loading: 'eager',
+          sizes: '50vw'
+        } only %}
+      {% endblock %}
+    </div>
   </div>
   <div class="{{ content_classes }} flex flex-1 flex-col gap-2 md:gap-4">
     {% block hero_content %}

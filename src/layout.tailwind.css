@@ -92,8 +92,11 @@
     .footer__addresses {
       display: flex;
       flex-flow: row wrap;
+
+        address { margin-right: 2rem; }   
     }
 
+    a.footer__map-link:hover,
     .footer__phone a:hover,
     .footer__email a:hover {
       text-decoration: underline;

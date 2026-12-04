@@ -28,6 +28,9 @@ ajj_base_mercury.settings:
         street_address:
           type: text
           label: Street address
+        map_url:
+          type: string
+          label: Link to Map
     social_links:
       type: mapping
       label: Social media links

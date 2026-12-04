@@ -48,6 +48,28 @@
             </p>
           {% endif %}
           {% set addresses %}
+          {% if contact.street_address %}
+              <address class="footer__street-address me-6 mb-6 not-italic">
+                <span class="inline-flex items-center gap-2 font-semibold">
+                  {{
+                    icon(
+                      'phosphor',
+                      'map-pin',
+                      {
+                        size: 20
+                      }
+                    )
+                  }}{{ 'Location'|t }}
+                </span><br />
+                {% if contact.map_url %}
+                  <a href="{{ contact.map_url }}" target="_blank" rel="noopener noreferrer" class="footer__map-link">
+                    {{- contact.street_address|nl2br -}}
+                  </a>
+                {% else %}
+                  {{ contact.street_address|nl2br }}
+                {% endif %}
+              </address>
+            {% endif %}
             {% if contact.mailing_address %}
               <address class="footer__mailing-address me-6 mb-6 not-italic">
                 <span class="inline-flex items-center gap-2 font-semibold">
@@ -64,22 +86,7 @@
                 {{ contact.mailing_address|nl2br }}
               </address>
             {% endif %}
-            {% if contact.street_address %}
-              <address class="footer__street-address not-italic">
-                <span class="inline-flex items-center gap-2 font-semibold">
-                  {{
-                    icon(
-                      'phosphor',
-                      'map-pin',
-                      {
-                        size: 20
-                      }
-                    )
-                  }}{{ 'Street address'|t }}
-                </span><br />
-                {{ contact.street_address|nl2br }}
-              </address>
-            {% endif %}
+            
           {% endset %}
           {% if contact.mailing_address and contact.street_address %}
             <div class="footer__addresses">

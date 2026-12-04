@@ -13,9 +13,11 @@ props:
       type: string
       title: Flex gap
       enum:
+        - none
         - large
         - extra-large
       meta:enum:
+        none: No Gap
         large: Normal
         extra-large: Extra-Large
       default: large
@@ -97,6 +99,11 @@ props:
       default: left
       examples:
         - "left"
+    image_bleed:
+      type: boolean
+      title: Bleed image off the edge
+      description: Extends the image to the edge of the browser window on the side chosen in Image position (tablet and up).
+      default: false
     image_radius:
       type: string
       title: Image border radius

@@ -145,6 +145,12 @@ final class ThemeHooks {
       '#rows' => 3,
       '#default_value' => $contact['street_address'] ?? '',
     ];
+    $form['contact']['map_url'] = [
+      '#type' => 'url',
+      '#title' => t('Link to Map'),
+      '#description' => t('Optional. A map link for the street address, such as a Google Maps URL. Opens in a new tab.'),
+      '#default_value' => $contact['map_url'] ?? '',
+    ];
 
     $form['social_links'] = [
       '#type' => 'details',
