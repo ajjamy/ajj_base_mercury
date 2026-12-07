@@ -66,6 +66,7 @@
       px-3
       py-2;
     width: 100%;
+    /* height: 56px; */
     background-color: transparent;
     border-bottom: 1px solid var(--border);
 
@@ -78,7 +79,7 @@
     }
 
     @media screen and (min-width: 62rem) {
-      min-height: 35px;
+      min-height: 56px;
       padding-block: calc(var(--spacing) * 1);
       padding-inline: calc(var(--spacing) * 1);
       width: fit-content;

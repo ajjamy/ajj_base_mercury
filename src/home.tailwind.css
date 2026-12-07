@@ -35,17 +35,37 @@
 
 @layer utilities {
 
-    .path-frontpage #home-hero h1 {
-        font-size: var(--text-3xl);
+    #home-hero {
 
-        @media screen and (min-width: 40rem) { font-size: var(--text-2xl); }
+        @media screen and (min-width: 90rem) { min-height: 500px; }
 
-        @media screen and (min-width: 48rem) { font-size: 1.75rem; }
+        .section__container { 
 
-        @media screen and (min-width: 64rem) { font-size: var(--text-5xl); }
+            @media screen and (min-width: 48rem) { max-width: 60rem; }
 
-        @media screen and (min-width: 80rem) { font-size: var(--text-6xl); }
+            @media screen and (min-width: 64rem) { max-width: 70rem; }
+
+            @media screen and (min-width: 80rem) { max-width: 80rem; }
+        }
+
+        .section__media { background-color: var(--color-muted); }
+
+        .section__media-image { 
+            display: none; 
+
+            @media screen and (min-width: 40rem) { display: block; }
+        }
+
+        h1 {
+            font-size: var(--text-3xl);
+    
+            @media screen and (min-width: 40rem) { font-size: var(--text-3xl); }
+    
+            @media screen and (min-width: 48rem) { font-size: var(--text-4xl); }
+    
+            @media screen and (min-width: 64rem) { font-size: var(--text-5xl); }
+    
+            @media screen and (min-width: 80rem) { font-size: var(--text-6xl); }
+        }
     }
-
-    path-frontpage .group-wrapper .group-wrapper { padding: calc(var(--spacing) * 2); }
 }

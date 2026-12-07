@@ -55,7 +55,7 @@
   .navbar--logo {
     a {
       min-width: 200px;
-      align-items: center;
+      /* align-items: center; */
     }
 
     @media screen and (min-width: 62rem) {
@@ -85,7 +85,7 @@
     }
 
     .site-name {
-      font-size: 14px;
+      font-size: 16px;
     }
   }
 
