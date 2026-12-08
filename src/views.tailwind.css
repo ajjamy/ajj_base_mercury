@@ -1,4 +1,32 @@
 @layer components {
+  /* Exposed filter forms. General form element styles are in forms.tailwind.css. */
+  .views-exposed-form {
+    @apply flex
+      flex-col
+      items-center
+      gap-2;
+
+    .form-item,
+    .fieldgroup {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .form-type-checkbox {
+      display: inline-flex;
+    }
+
+    label {
+      padding: 0 0 0 0.35rem;
+    }
+  }
+
   .view-clients {
     .card-logo {
       @apply max-w-full

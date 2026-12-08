@@ -18,6 +18,8 @@
 @import "./layout.tailwind.css";
 @import "./cards.tailwind.css";
 @import "./views.tailwind.css";
+@import "./forms.tailwind.css";
+@import "./open-position.tailwind.css";
 @import "./home.tailwind.css";
 
 @theme inline {
@@ -257,205 +259,6 @@
   }
 }
 
-@layer components {
-  .webform-submission-form {
-    .visually-hidden {
-      @apply sr-only;
-    }
-  }
-
-  .webform-submission-form,
-  .fieldset-wrapper,
-  *[id^="edit-page-"] {
-    @apply flex
-      flex-col
-      gap-8;
-  }
-
-  fieldset:not(.webform-type-fieldset) .fieldset-wrapper {
-    @apply gap-1;
-  }
-
-  label,
-  .fieldset-legend {
-    @apply mb-1
-      block
-      text-sm
-      font-semibold
-      md:text-base;
-  }
-
-  .form-item:focus-within,
-  .fieldgroup:focus-within {
-    > label,
-    .fieldset-legend {
-      @apply text-base;
-    }
-  }
-
-  .webform-element-description {
-    @apply mt-2
-      text-xs;
-  }
-
-  .form-required::after {
-    @apply ml-1
-      text-red-500;
-    content: "*";
-  }
-
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  input[type="url"],
-  input[type="number"],
-  input[type="password"],
-  input[type="search"],
-  input[type="date"],
-  input[type="time"],
-  textarea,
-  select {
-    @apply w-full
-      rounded-sm
-      border
-      bg-transparent
-      text-base
-      outline-none;
-    /* @todo Add p-1.5 when this is fixed in Canvas: https://www.drupal.org/i/3572963. */
-    padding: calc(var(--spacing) * 1.5);
-  }
-
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  input[type="tel"]:focus,
-  input[type="url"]:focus,
-  input[type="number"]:focus,
-  input[type="password"]:focus,
-  input[type="search"]:focus,
-  input[type="date"]:focus,
-  input[type="time"]:focus,
-  textarea:focus,
-  select:focus {
-    @apply border
-      shadow-sm;
-    background-color: var(--background);
-  }
-
-  select:focus {
-    @apply text-base;
-  }
-
-  input::placeholder,
-  textarea::placeholder,
-  select {
-    @apply text-muted-foreground;
-  }
-
-  .form-submit,
-  input.button {
-    @apply cursor-pointer
-      rounded-sm
-      bg-primary
-      px-5
-      py-2
-      text-base
-      text-primary-foreground;
-    border: 1px solid transparent;
-  }
-
-  .form-submit:hover,
-  input.button:hover {
-    background-color: var(--background);
-    border: 1px solid var(--primary);
-    color: var(--primary);
-  }
-
-  .form-item--error input,
-  .form-item--error textarea,
-  .form-item--error select {
-    @apply border-red-500;
-  }
-
-  .form-item--error input:focus,
-  .form-item--error textarea:focus,
-  .form-item--error select:focus {
-    @apply border-red-500
-      shadow-sm;
-  }
-
-  .form-item--error-message {
-    @apply mt-1
-      mb-3
-      basis-full
-      text-sm
-      text-red-500;
-  }
-
-  .webform-options-display-one-column {
-    @apply flex
-      flex-col
-      gap-2;
-  }
-
-  .form-radio,
-  .form-checkbox {
-    width: 24px;
-    height: 24px;
-  }
-
-  .form-item-radios,
-  .form-checkboxes {
-    .description {
-      width: 100%;
-    }
-
-    .webform-element-description {
-      margin-top: 0;
-      font-size: 14px;
-    }
-  }
-
-  .webform-type-checkbox.form-item,
-  .webform-type-radio.form-item {
-    @apply flex
-      flex-wrap
-      gap-2;
-
-    label {
-      @apply m-0
-        font-normal;
-    }
-  }
-
-  .progress-text {
-    @apply text-inherit!;
-  }
-
-  .views-exposed-form {
-    flex-direction: column;
-
-    .form-item,
-    .fieldgroup {
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .form-type-checkbox {
-      display: inline-flex;
-    }
-
-    label {
-      padding: 0 0 0 0.35rem;
-    }
-  }
-}
-
 /* Override the moderation form block background */
 .entity-moderation-form {
   background: inherit;
@@ -508,12 +311,6 @@
   }
 
   /* Provide basic styles for views elements */
-  .views-exposed-form {
-    @apply flex
-      items-center
-      gap-2;
-  }
-
   .view-header {
     @apply pb-4
       md:pb-6;

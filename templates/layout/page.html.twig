@@ -44,6 +44,8 @@
  * - breadcrumb: The current breadcrumb trail.
  * - rendered_by_canvas: Whether the current page is a Canvas landing page, or a node
  *   rendered by a Canvas content template.
+ * - full_width_layout: Whether the content is laid out full width without the
+ *   page title: Canvas pages, and nodes with a full-width Twig template.
  *
  * @see \Drupal\byte_theme\Hook\ThemeHooks::preprocessPage()
  * @see \Drupal\Core\Theme\ThemePreprocess::preprocessPage()
@@ -74,9 +76,10 @@
       </div>
     {% endif %}
 
-    {% if rendered_by_canvas %}
-      {# Canvas controls the layout: no sidebars or width constraint, so
-         sections can run full width. The title is left to the Canvas layout. #}
+    {% if full_width_layout %}
+      {# Canvas, or a full-width node template, controls the layout: no sidebars
+         or width constraint, so sections can run full width. The title is left
+         to that layout. #}
       <div class="layout-canvas">
         {{ page.content }}
       </div>

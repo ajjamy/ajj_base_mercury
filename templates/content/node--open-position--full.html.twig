@@ -1,0 +1,205 @@
+{#
+/**
+ * @file
+ * Full view of an Open Position node.
+ *
+ * Mirrors the Careers Canvas page (/about/careers): a page title section, the
+ * breadcrumb, the job description, then an "Apply Now" section with the
+ * application form and the other open positions side by side.
+ *
+ * This is a Twig template rather than a Canvas content template because a
+ * form placed inside a Canvas section loses its AJAX (file uploads never
+ * finish). Plain Twig doesn't have that problem.
+ *
+ * page.html.twig lays this out full width without its own page title, via
+ * full_width_layout.
+ *
+ * Available variables (see node.html.twig for the full list):
+ * - node: The Open Position node.
+ * - label: The node title.
+ * - content: The node's fields, from the default view display.
+ * - breadcrumb: The breadcrumb trail, from ThemeHooks::preprocessNode().
+ *
+ * @see \Drupal\ajj_base_mercury\Hook\ThemeHooks::preprocessPage()
+ * @see \Drupal\ajj_base_mercury\Hook\ThemeHooks::preprocessNode()
+ */
+#}
+{# The fields' own labels are replaced by the section headings below. #}
+{% set application_form =
+  content.field_application_form|merge({
+    '#label_display': 'hidden'
+  })
+%}
+{% set open_positions =
+  content.field_open_positions|merge({
+    '#label_display': 'hidden'
+  })
+%}
+{% set has_description = node.field_description.value is not empty %}
+{# Rendered to a Drupal Markup object so the Text component doesn't escape it. #}
+{% set eyebrow_text =
+  {
+    '#markup': '<p><strong>' ~ ('Careers'|t) ~ '</strong></p>'
+  }|render
+%}
+{# Same statement as the footer of the Careers page's content section. #}
+{% set eeo_text =
+  {
+    '#markup': '<p><em><strong>' ~ ('Anthony J. Jannetti, Inc. is an Equal Opportunity Employer.'|t) ~ '</strong></em></p>'
+  }|render
+%}
+
+<article {{ attributes.addClass('node--open-position') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {# Page title section, as in the Page Title Section pattern. #}
+  {% embed 'ajj_base_mercury:section'
+    with {
+      width: '80%',
+      columns: '100',
+      mobile_columns: '1',
+      margin_block_start: '0',
+      margin_block_end: '0',
+      padding_block_start: '64',
+      padding_block_end: '64',
+      background_color: 'primary',
+      section_header: true,
+      section_footer: false,
+      op_label: label,
+      op_eyebrow: eyebrow_text
+    } only
+  %}
+    {% block header_slot %}
+      {{
+        include(
+          'ajj_base_mercury:text',
+          {
+            text: op_eyebrow,
+            text_size: 'text-sm',
+            text_align: 'left',
+            text_color: 'inverted'
+          },
+          with_context: false
+        )
+      }}
+    {% endblock %}
+    {% block main_slot %}
+      {{
+        include(
+          'ajj_base_mercury:heading',
+          {
+            heading_text: op_label|render|striptags|trim,
+            level: 1,
+            text_size: 'heading-responsive-6xl',
+            text_color: 'default',
+            align: 'left'
+          },
+          with_context: false
+        )
+      }}
+    {% endblock %}
+  {% endembed %}
+
+  {% if breadcrumb %}
+    {% embed 'ajj_base_mercury:section'
+      with {
+        section_id: 'breadcrumbs',
+        width: '100%',
+        columns: '100',
+        mobile_columns: '1',
+        margin_block_start: '0',
+        margin_block_end: '0',
+        padding_block_start: '0',
+        padding_block_end: '0',
+        section_header: false,
+        section_footer: false,
+        op_breadcrumb: breadcrumb
+      } only
+    %}
+      {% block main_slot %}
+        {{ op_breadcrumb }}
+      {% endblock %}
+    {% endembed %}
+  {% endif %}
+
+  {% if has_description %}
+    {% embed 'ajj_base_mercury:section'
+      with {
+        width: '80%',
+        columns: '100',
+        mobile_columns: '1',
+        margin_block_start: '0',
+        margin_block_end: '0',
+        padding_block_start: '64',
+        padding_block_end: '0',
+        section_header: false,
+        section_footer: false,
+        op_description: content.field_description
+      } only
+    %}
+      {% block main_slot %}
+        <div class="rich-text rich-text--color-default rich-text--size-normal rich-text--align-left">
+          {{ op_description }}
+        </div>
+      {% endblock %}
+    {% endembed %}
+  {% endif %}
+
+  {# "Apply Now": the application form and the other open positions. #}
+  {% embed 'ajj_base_mercury:section'
+    with {
+      width: '80%',
+      columns: '50-50',
+      mobile_columns: '1',
+      margin_block_start: '0',
+      margin_block_end: '0',
+      padding_block_start: '64',
+      padding_block_end: '64',
+      section_header: true,
+      section_footer: true,
+      op_form: application_form,
+      op_positions: open_positions,
+      op_eeo: eeo_text
+    } only
+  %}
+    {% block header_slot %}
+      {{
+        include(
+          'ajj_base_mercury:heading',
+          {
+            heading_text: 'Apply Now'|t,
+            level: 2,
+            text_size: 'heading-responsive-4xl',
+            text_color: 'default',
+            align: 'left'
+          },
+          with_context: false
+        )
+      }}
+    {% endblock %}
+    {% block main_slot %}
+      <div class="open-position__form">
+        {{ op_form }}
+      </div>
+      <div class="open-position__listings">
+        <h2 class="h3">Open Positions</h2>
+        {{ op_positions }}
+      </div>
+    {% endblock %}
+    {% block footer_slot %}
+      {{
+        include(
+          'ajj_base_mercury:text',
+          {
+            text: op_eeo,
+            text_size: 'normal',
+            text_align: 'center',
+            text_color: 'default'
+          },
+          with_context: false
+        )
+      }}
+    {% endblock %}
+  {% endembed %}
+</article>

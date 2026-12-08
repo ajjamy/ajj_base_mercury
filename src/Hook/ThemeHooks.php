@@ -52,6 +52,16 @@ final class ThemeHooks {
   ];
 
   /**
+   * Node bundles whose full view mode Twig template lays out full width.
+   *
+   * These are rendered by Twig instead of a Canvas content template because a
+   * form inside a Canvas section breaks its AJAX (e.g. file uploads).
+   *
+   * @see node--open-position--full.html.twig
+   */
+  private const FULL_WIDTH_NODE_BUNDLES = ['open_position'];
+
+  /**
    * The Drupal root.
    */
   private static ?string $appRoot = NULL;
@@ -273,6 +283,31 @@ final class ThemeHooks {
     else {
       $variables['rendered_by_canvas'] = FALSE;
     }
+
+    // Twig node templates that lay out full-width sections themselves, like
+    // Canvas does, need the same page layout: no width constraint or title.
+    $node = $route_name === 'entity.node.canonical' ? $this->routeMatch->getParameter('node') : NULL;
+    $variables['full_width_layout'] = $variables['rendered_by_canvas']
+      || ($node instanceof NodeInterface && in_array($node->bundle(), self::FULL_WIDTH_NODE_BUNDLES, TRUE));
+  }
+
+  /**
+   * Implements template_preprocess_node().
+   *
+   * Provides the breadcrumb to full-width node templates, which place it below
+   * their page title section, as the Canvas pages do.
+   *
+   * @see node--open-position--full.html.twig
+   */
+  #[Hook('preprocess_node')]
+  public function preprocessNode(array &$variables): void {
+    $node = $variables['node'];
+    if ($variables['view_mode'] !== 'full' || !in_array($node->bundle(), self::FULL_WIDTH_NODE_BUNDLES, TRUE)) {
+      return;
+    }
+    // @see \Drupal\system\Plugin\Block\SystemBreadcrumbBlock::build()
+    $variables['breadcrumb'] = $this->breadcrumb->build($this->routeMatch)
+      ->toRenderable();
   }
 
   /**

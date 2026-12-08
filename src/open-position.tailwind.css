@@ -1,0 +1,28 @@
+/*
+ * Open Position full view: templates/content/node--open-position--full.html.twig
+ *
+ * The job listings and their "check back soon" message come from the
+ * open_positions view, which the Careers page also uses: style those in
+ * views.tailwind.css. Form fields are styled in forms.tailwind.css.
+ */
+@layer components {
+  .node--open-position {
+    
+    .open-position__form {
+    }
+
+    
+    .open-position__listings {
+        
+        .h3 {
+            @apply mb-4 
+            md:mb-6;
+        }
+        .views-element-container {
+            @apply p-4
+            bg-muted
+            rounded-sm ;
+        }
+    }
+  }
+}
