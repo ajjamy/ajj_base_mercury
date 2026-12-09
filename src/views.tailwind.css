@@ -40,6 +40,13 @@
       border: 1px solid var(--color-secondary);
     }
   }
+
+  .open-positions {
+    .position {
+
+    }
+  }
+  
 }
 
 .view-podcasts .image:hover,
