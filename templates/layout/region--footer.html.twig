@@ -48,7 +48,23 @@
             </p>
           {% endif %}
           {% set addresses %}
-          {% if contact.street_address %}
+            {% if contact.mailing_address %}
+                <address class="footer__mailing-address me-6 mb-6 not-italic">
+                <span class="inline-flex items-center gap-2 font-semibold">
+                    {{
+                    icon(
+                        'phosphor',
+                        'mailbox',
+                        {
+                        size: 20
+                        }
+                    )
+                    }}{{ 'Mailing address'|t }}
+                </span><br />
+                {{ contact.mailing_address|nl2br }}
+                </address>
+            {% endif %}
+            {% if contact.street_address %}
               <address class="footer__street-address me-6 mb-6 not-italic">
                 <span class="inline-flex items-center gap-2 font-semibold">
                   {{
@@ -70,22 +86,7 @@
                 {% endif %}
               </address>
             {% endif %}
-            {% if contact.mailing_address %}
-              <address class="footer__mailing-address me-6 mb-6 not-italic">
-                <span class="inline-flex items-center gap-2 font-semibold">
-                  {{
-                    icon(
-                      'phosphor',
-                      'mailbox',
-                      {
-                        size: 20
-                      }
-                    )
-                  }}{{ 'Mailing address'|t }}
-                </span><br />
-                {{ contact.mailing_address|nl2br }}
-              </address>
-            {% endif %}
+
             
           {% endset %}
           {% if contact.mailing_address and contact.street_address %}
